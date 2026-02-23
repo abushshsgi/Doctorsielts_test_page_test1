@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Interface | Doctors AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="test-interface">
+  <!-- Top Bar -->
+  <header class="test-topbar">
+    <div class="test-topbar-left">
+      <span class="test-type-badge" id="testTypeBadge">Full IELTS Test</span>
+      <div class="progress-wrapper">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 25%"></div>
+        </div>
+      </div>
+      <div class="timer" id="timer">
+        <span aria-hidden="true">⏱</span>
+        <span id="timerDisplay">14:32</span>
+      </div>
+    </div>
+    <button class="exit-btn" id="exitBtn">Exit Test</button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="test-main">
+    <!-- Question Panel -->
+    <section class="question-panel">
+      <div class="question-number-nav" id="questionNav">
+        <button class="q-nav-btn current" data-q="1" aria-label="Question 1">1</button>
+        <button class="q-nav-btn" data-q="2" aria-label="Question 2">2</button>
+        <button class="q-nav-btn" data-q="3" aria-label="Question 3">3</button>
+        <button class="q-nav-btn" data-q="4" aria-label="Question 4">4</button>
+        <button class="q-nav-btn" data-q="5" aria-label="Question 5">5</button>
+      </div>
+      <div class="question-card question-fade" id="questionCard">
+        <p class="question-text" id="questionText">
+          The passage below discusses the impact of climate change on coastal ecosystems. 
+          According to the text, which of the following statements best describes the primary 
+          concern raised by marine biologists?
+        </p>
+        <div class="question-media" id="questionMedia">
+          <span>Image / Audio placeholder</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Answer Panel -->
+    <section class="answer-panel">
+      <h3 class="answer-title">Select your answer</h3>
+      <div id="answerArea">
+        <!-- Dynamic content based on test type -->
+        <div class="options-container" id="optionsContainer">
+          <button class="option-btn" data-option="a">
+            <span class="option-letter">A</span>
+            <span>Rising sea levels are causing immediate extinction of species.</span>
+          </button>
+          <button class="option-btn" data-option="b">
+            <span class="option-letter">B</span>
+            <span>Ocean acidification is disrupting the food chain.</span>
+          </button>
+          <button class="option-btn" data-option="c">
+            <span class="option-letter">C</span>
+            <span>Temperature changes are affecting migration patterns.</span>
+          </button>
+          <button class="option-btn" data-option="d">
+            <span class="option-letter">D</span>
+            <span>Pollution is the main threat to coastal biodiversity.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Controls -->
+  <footer class="test-controls">
+    <button class="control-btn prev" id="prevBtn">← Previous</button>
+    <button class="control-btn next" id="nextBtn">Next →</button>
+    <button class="control-btn submit" id="submitBtn">Submit Test</button>
+  </footer>
+
+  <!-- Submit Confirmation Modal -->
+  <div class="modal-overlay" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 class="modal-title" id="modalTitle">Submit Test?</h2>
+      <p class="modal-text">You have answered 3 of 5 questions. Are you sure you want to submit? You cannot change your answers after submitting.</p>
+      <div class="modal-actions">
+        <button class="modal-btn cancel" id="modalCancel">Cancel</button>
+        <button class="modal-btn confirm" id="modalConfirm">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden templates for different answer types -->
+  <template id="templateMultipleChoice">
+    <div class="options-container">
+      <button class="option-btn" data-option="a"><span class="option-letter">A</span><span></span></button>
+      <button class="option-btn" data-option="b"><span class="option-letter">B</span><span></span></button>
+      <button class="option-btn" data-option="c"><span class="option-letter">C</span><span></span></button>
+      <button class="option-btn" data-option="d"><span class="option-letter">D</span><span></span></button>
+    </div>
+  </template>
+
+  <template id="templateTrueFalse">
+    <div class="tf-buttons">
+      <button class="tf-btn true-btn">True</button>
+      <button class="tf-btn false-btn">False</button>
+    </div>
+  </template>
+
+  <template id="templateFillBlanks">
+    <div class="blank-fields">
+      <div class="blank-field">
+        <input type="text" class="blank-input" placeholder="Enter your answer">
+      </div>
+    </div>
+  </template>
+
+  <template id="templateSpeaking">
+    <div class="speaking-area">
+      <button class="mic-btn" id="micBtn">🎤</button>
+      <div class="waveform" id="waveform">
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+        <span class="waveform-bar"></span>
+      </div>
+    </div>
+  </template>
+
+  <template id="templateListening">
+    <div class="audio-player">
+      <div class="audio-controls">
+        <button class="play-btn" id="playAudio">▶</button>
+        <span>Listen to the audio and select your answer</span>
+      </div>
+      <div class="options-container">
+        <button class="option-btn" data-option="a"><span class="option-letter">A</span><span></span></button>
+        <button class="option-btn" data-option="b"><span class="option-letter">B</span><span></span></button>
+        <button class="option-btn" data-option="c"><span class="option-letter">C</span><span></span></button>
+      </div>
+    </div>
+  </template>
+
+  <template id="templateMatching">
+    <div class="matching-area">
+      <div class="match-pair">
+        <span class="match-item">Item 1</span>
+        <span>→</span>
+        <span class="match-item match-drop">Drop here</span>
+      </div>
+      <div class="match-pair">
+        <span class="match-item">Item 2</span>
+        <span>→</span>
+        <span class="match-item match-drop">Drop here</span>
+      </div>
+    </div>
+  </template>
+
+  <script src="js/test-interface.js"></script>
+</body>
+</html>
